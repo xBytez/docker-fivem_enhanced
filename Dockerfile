@@ -4,7 +4,7 @@ ARG FIVEM_SHA256=5a5f0f7fb72bced9016cef497533d8978da940cfb2532217f534f4f1ebac0f4
 ARG DATA_VER=e265cb251c88260533c847d4a1a2838c7d828a66
 ARG DISABLE_CSHARP_CAS=false
 
-FROM alpine:3.23 AS builder
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS builder
 
 ARG FIVEM_URL
 ARG FIVEM_SHA256
@@ -30,7 +30,7 @@ RUN chmod +x /output/usr/bin/entrypoint
 
 #================
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS csharp-cas-patcher
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e AS csharp-cas-patcher
 
 WORKDIR /src
 COPY tools/CfxCasBypass/ CfxCasBypass/
@@ -46,7 +46,7 @@ RUN dotnet publish CfxCasBypass/CfxCasBypass.csproj \
 
 #================
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine AS csharp-cas-bypassed
+FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine@sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896 AS csharp-cas-bypassed
 
 ARG DISABLE_CSHARP_CAS=false
 
