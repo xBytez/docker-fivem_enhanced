@@ -30,7 +30,7 @@ RUN chmod +x /output/usr/bin/entrypoint
 
 #================
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS csharp-cas-patcher
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e AS csharp-cas-patcher
 
 WORKDIR /src
 COPY tools/CfxCasBypass/ CfxCasBypass/
@@ -46,7 +46,7 @@ RUN dotnet publish CfxCasBypass/CfxCasBypass.csproj \
 
 #================
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine AS csharp-cas-bypassed
+FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine@sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896 AS csharp-cas-bypassed
 
 ARG DISABLE_CSHARP_CAS=false
 
